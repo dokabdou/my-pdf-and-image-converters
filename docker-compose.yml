@@ -1,0 +1,56 @@
+name: dok-uments
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        VERSION: ${TAG:-dev}
+    image: dok-uments:${TAG:-dev}
+    container_name: dok-uments-dev
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-4200}:8080"
+    environment:
+      DOKUMENTS_HOST: 0.0.0.0
+      DOKUMENTS_PORT: "8080"
+      DOKUMENTS_ROOT: /app
+      DOKUMENTS_DATA_DIR: /data
+      DOKUMENTS_CLIENT_DIR: /app/dist
+      DOKUMENTS_VERSION: ${TAG:-dev}
+      DOKUMENTS_CHROME: /usr/bin/chromium
+      DOKUMENTS_CHROME_NO_SANDBOX: "1"
+      DOKUMENTS_TRUST_PROXY: "1"
+      DOKUMENTS_RETENTION_MS: "21600000"
+      DOKUMENTS_JOB_CONCURRENCY: "2"
+      TZ: Europe/Paris
+    volumes:
+      - dok-uments-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=4).status == 200 else 1)",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+volumes:
+  dok-uments-data:
+    name: dok-uments-data

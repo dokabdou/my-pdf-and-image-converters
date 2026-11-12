@@ -1,0 +1,12 @@
+fastapi==0.162.4
+uvicorn==0.54.0
+python-multipart==0.0.33
+pypdf[crypto]==7.0.1
+pdfplumber==0.11.10
+reportlab==5.1.0
+pillow==13.0.0
+python-docx==1.2.0
+openpyxl==3.1.5
+python-pptx==1.0.2
+markdown-it-py==4.3.0
+mammoth==1.13.0

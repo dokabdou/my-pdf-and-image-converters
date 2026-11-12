@@ -1,0 +1,2102 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "id": "merge",
+      "category": "organize",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": true,
+      "minFiles": 2,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "bookmarks",
+          "kind": "select",
+          "default": "none",
+          "visibleIf": null,
+          "label": {
+            "fr": "Signets",
+            "en": "Bookmarks"
+          }
+        },
+        {
+          "id": "flattenForms",
+          "kind": "toggle",
+          "default": false,
+          "visibleIf": null,
+          "label": {
+            "fr": "Aplatir les formulaires",
+            "en": "Flatten forms"
+          }
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "category": "organize",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "mode",
+          "kind": "cards",
+          "default": "ranges",
+          "visibleIf": null,
+          "label": {
+            "fr": "Mode de découpage",
+            "en": "Split mode"
+          }
+        },
+        {
+          "id": "ranges",
+          "kind": "pages",
+          "default": "1-",
+          "visibleIf": {
+            "id": "mode",
+            "in": [
+              "ranges"
+            ]
+          },
+          "label": {
+            "fr": "Plages",
+            "en": "Ranges"
+          }
+        },
+        {
+          "id": "chunkSize",
+          "kind": "number",
+          "default": 2,
+          "visibleIf": {
+            "id": "mode",
+            "in": [
+              "chunks"
+            ]
+          },
+          "label": {
+            "fr": "Pages par fichier",
+            "en": "Pages per file"
+          }
+        }
+      ]
+    },
+    {
+      "id": "organize",
+      "category": "organize",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": []
+    },
+    {
+      "id": "extract-pages",
+      "category": "organize",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "ranges",
+          "kind": "pages",
+          "default": "1",
+          "visibleIf": null,
+          "label": {
+            "fr": "Pages à extraire",
+            "en": "Pages to extract"
+          }
+        },
+        {
+          "id": "separate",
+          "kind": "toggle",
+          "default": false,
+          "visibleIf": null,
+          "label": {
+            "fr": "Un fichier par page",
+            "en": "One file per page"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rotate",
+      "category": "organize",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "angle",
+          "kind": "cards",
+          "default": "90",
+          "visibleIf": null,
+          "label": {
+            "fr": "Rotation",
+            "en": "Rotation"
+          }
+        },
+        {
+          "id": "ranges",
+          "kind": "pages",
+          "default": "",
+          "visibleIf": null,
+          "label": {
+            "fr": "Pages concernées",
+            "en": "Pages"
+          }
+        }
+      ]
+    },
+    {
+      "id": "crop",
+      "category": "organize",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "top",
+          "kind": "range",
+          "default": 0,
+          "visibleIf": null,
+          "label": {
+            "fr": "Marge haute",
+            "en": "Top margin"
+          }
+        },
+        {
+          "id": "right",
+          "kind": "range",
+          "default": 0,
+          "visibleIf": null,
+          "label": {
+            "fr": "Marge droite",
+            "en": "Right margin"
+          }
+        },
+        {
+          "id": "bottom",
+          "kind": "range",
+          "default": 0,
+          "visibleIf": null,
+          "label": {
+            "fr": "Marge basse",
+            "en": "Bottom margin"
+          }
+        },
+        {
+          "id": "left",
+          "kind": "range",
+          "default": 0,
+          "visibleIf": null,
+          "label": {
+            "fr": "Marge gauche",
+            "en": "Left margin"
+          }
+        },
+        {
+          "id": "autoTrim",
+          "kind": "toggle",
+          "default": false,
+          "visibleIf": null,
+          "label": {
+            "fr": "Rogner les marges blanches automatiquement",
+            "en": "Auto-trim white margins"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nup",
+      "category": "organize",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "perSheet",
+          "kind": "select",
+          "default": "2",
+          "visibleIf": null,
+          "label": {
+            "fr": "Pages par feuille",
+            "en": "Pages per sheet"
+          }
+        },
+        {
+          "id": "pageSize",
+          "kind": "select",
+          "default": "a4",
+          "visibleIf": null,
+          "label": {
+            "fr": "Format de feuille",
+            "en": "Sheet size"
+          }
+        },
+        {
+          "id": "landscape",
+          "kind": "toggle",
+          "default": false,
+          "visibleIf": null,
+          "label": {
+            "fr": "Orientation paysage",
+            "en": "Landscape"
+          }
+        },
+        {
+          "id": "borders",
+          "kind": "toggle",
+          "default": false,
+          "visibleIf": null,
+          "label": {
+            "fr": "Cadres de coupe",
+            "en": "Cut borders"
+          }
+        },
+        {
+          "id": "gap",
+          "kind": "range",
+          "default": 4,
+          "visibleIf": null,
+          "label": {
+            "fr": "Espacement",
+            "en": "Gap"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "category": "organize",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": true,
+      "minFiles": 2,
+      "maxFiles": 2,
+      "requires": null,
+      "options": [
+        {
+          "id": "layout",
+          "kind": "select",
+          "default": "side",
+          "visibleIf": null,
+          "label": {
+            "fr": "Disposition",
+            "en": "Layout"
+          }
+        },
+        {
+          "id": "dpi",
+          "kind": "range",
+          "default": 110,
+          "visibleIf": null,
+          "label": {
+            "fr": "Précision",
+            "en": "Precision"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compress",
+      "category": "optimize",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "level",
+          "kind": "cards",
+          "default": "recommended",
+          "visibleIf": null,
+          "label": {
+            "fr": "Niveau",
+            "en": "Level"
+          }
+        },
+        {
+          "id": "quality",
+          "kind": "select",
+          "default": "auto",
+          "visibleIf": null,
+          "label": {
+            "fr": "Qualité d'image",
+            "en": "Image quality"
+          }
+        },
+        {
+          "id": "grayscale",
+          "kind": "toggle",
+          "default": false,
+          "visibleIf": null,
+          "label": {
+            "fr": "Convertir en niveaux de gris",
+            "en": "Convert to grayscale"
+          }
+        },
+        {
+          "id": "stripMetadata",
+          "kind": "toggle",
+          "default": true,
+          "visibleIf": null,
+          "label": {
+            "fr": "Supprimer les métadonnées",
+            "en": "Remove metadata"
+          }
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "category": "optimize",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "rebuild",
+          "kind": "toggle",
+          "default": false,
+          "visibleIf": null,
+          "label": {
+            "fr": "Reconstruction complète (rendu image)",
+            "en": "Full rebuild (image rendering)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ocr",
+      "category": "optimize",
+      "accept": [
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png",
+        "tif",
+        "tiff",
+        "bmp",
+        "webp"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": "tesseract",
+      "options": [
+        {
+          "id": "lang",
+          "kind": "select",
+          "default": "fra+eng",
+          "visibleIf": null,
+          "label": {
+            "fr": "Langues",
+            "en": "Languages"
+          }
+        },
+        {
+          "id": "output",
+          "kind": "select",
+          "default": "pdf",
+          "visibleIf": null,
+          "label": {
+            "fr": "Résultat",
+            "en": "Output"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pdf-to-word",
+      "category": "convert",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "images",
+          "kind": "toggle",
+          "default": true,
+          "visibleIf": null,
+          "label": {
+            "fr": "Inclure les images",
+            "en": "Include images"
+          }
+        },
+        {
+          "id": "pageBreaks",
+          "kind": "toggle",
+          "default": true,
+          "visibleIf": null,
+          "label": {
+            "fr": "Saut de page par page",
+            "en": "Page break per page"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pdf-to-excel",
+      "category": "convert",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "sheetPerPage",
+          "kind": "toggle",
+          "default": true,
+          "visibleIf": null,
+          "label": {
+            "fr": "Une feuille par page",
+            "en": "One sheet per page"
+          }
+        },
+        {
+          "id": "headers",
+          "kind": "toggle",
+          "default": true,
+          "visibleIf": null,
+          "label": {
+            "fr": "Mettre en forme les en-têtes",
+            "en": "Style header rows"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pdf-to-pptx",
+      "category": "convert",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "quality",
+          "kind": "select",
+          "default": "high",
+          "visibleIf": null,
+          "label": {
+            "fr": "Qualité",
+            "en": "Quality"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pdf-to-jpg",
+      "category": "convert",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "dpi",
+          "kind": "range",
+          "default": 150,
+          "visibleIf": null,
+          "label": {
+            "fr": "Résolution",
+            "en": "Resolution"
+          }
+        },
+        {
+          "id": "quality",
+          "kind": "range",
+          "default": 90,
+          "visibleIf": null,
+          "label": {
+            "fr": "Qualité JPEG",
+            "en": "JPEG quality"
+          }
+        },
+        {
+          "id": "ranges",
+          "kind": "pages",
+          "default": "",
+          "visibleIf": null,
+          "label": {
+            "fr": "Pages",
+            "en": "Pages"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pdf-to-png",
+      "category": "convert",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "dpi",
+          "kind": "range",
+          "default": 150,
+          "visibleIf": null,
+          "label": {
+            "fr": "Résolution",
+            "en": "Resolution"
+          }
+        },
+        {
+          "id": "transparent",
+          "kind": "toggle",
+          "default": false,
+          "visibleIf": null,
+          "label": {
+            "fr": "Fond transparent",
+            "en": "Transparent background"
+          }
+        },
+        {
+          "id": "ranges",
+          "kind": "pages",
+          "default": "",
+          "visibleIf": null,
+          "label": {
+            "fr": "Pages",
+            "en": "Pages"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pdf-to-markdown",
+      "category": "convert",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "pageMarkers",
+          "kind": "toggle",
+          "default": false,
+          "visibleIf": null,
+          "label": {
+            "fr": "Ajouter des séparateurs de page",
+            "en": "Add page separators"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pdf-to-html",
+      "category": "convert",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "singleFile",
+          "kind": "toggle",
+          "default": true,
+          "visibleIf": null,
+          "label": {
+            "fr": "Fichier HTML unique",
+            "en": "Single HTML file"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pdf-to-text",
+      "category": "convert",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "layout",
+          "kind": "select",
+          "default": "preserve",
+          "visibleIf": null,
+          "label": {
+            "fr": "Disposition",
+            "en": "Layout"
+          }
+        }
+      ]
+    },
+    {
+      "id": "word-to-pdf",
+      "category": "convert",
+      "accept": [
+        "docx",
+        "doc",
+        "rtf",
+        "odt",
+        "txt",
+        "md",
+        "markdown",
+        "html",
+        "htm"
+      ],
+      "multiple": true,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": "chrome",
+      "options": [
+        {
+          "id": "pageSize",
+          "kind": "select",
+          "default": "a4",
+          "visibleIf": null,
+          "label": {
+            "fr": "Format",
+            "en": "Page size"
+          }
+        },
+        {
+          "id": "orientation",
+          "kind": "select",
+          "default": "portrait",
+          "visibleIf": null,
+          "label": {
+            "fr": "Orientation",
+            "en": "Orientation"
+          }
+        },
+        {
+          "id": "margin",
+          "kind": "range",
+          "default": 18,
+          "visibleIf": null,
+          "label": {
+            "fr": "Marges",
+            "en": "Margins"
+          }
+        }
+      ]
+    },
+    {
+      "id": "excel-to-pdf",
+      "category": "convert",
+      "accept": [
+        "xlsx",
+        "xlsm",
+        "csv",
+        "tsv"
+      ],
+      "multiple": true,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": "chrome",
+      "options": [
+        {
+          "id": "orientation",
+          "kind": "select",
+          "default": "landscape",
+          "visibleIf": null,
+          "label": {
+            "fr": "Orientation",
+            "en": "Orientation"
+          }
+        },
+        {
+          "id": "grid",
+          "kind": "toggle",
+          "default": true,
+          "visibleIf": null,
+          "label": {
+            "fr": "Afficher la grille",
+            "en": "Show grid"
+          }
+        },
+        {
+          "id": "allSheets",
+          "kind": "toggle",
+          "default": true,
+          "visibleIf": null,
+          "label": {
+            "fr": "Toutes les feuilles",
+            "en": "All sheets"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppt-to-pdf",
+      "category": "convert",
+      "accept": [
+        "pptx"
+      ],
+      "multiple": true,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": "chrome",
+      "options": [
+        {
+          "id": "orientation",
+          "kind": "select",
+          "default": "landscape",
+          "visibleIf": null,
+          "label": {
+            "fr": "Orientation",
+            "en": "Orientation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "html-to-pdf",
+      "category": "convert",
+      "accept": [
+        "html",
+        "htm",
+        "txt"
+      ],
+      "multiple": false,
+      "minFiles": 0,
+      "maxFiles": null,
+      "requires": "chrome",
+      "options": [
+        {
+          "id": "source",
+          "kind": "select",
+          "default": "url",
+          "visibleIf": null,
+          "label": {
+            "fr": "Source",
+            "en": "Source"
+          }
+        },
+        {
+          "id": "url",
+          "kind": "text",
+          "default": "",
+          "visibleIf": {
+            "id": "source",
+            "in": [
+              "url"
+            ]
+          },
+          "label": {
+            "fr": "URL de la page",
+            "en": "Page URL"
+          }
+        },
+        {
+          "id": "html",
+          "kind": "text",
+          "default": "",
+          "visibleIf": {
+            "id": "source",
+            "in": [
+              "html"
+            ]
+          },
+          "label": {
+            "fr": "Code HTML",
+            "en": "HTML code"
+          }
+        },
+        {
+          "id": "pageSize",
+          "kind": "select",
+          "default": "a4",
+          "visibleIf": null,
+          "label": {
+            "fr": "Format",
+            "en": "Page size"
+          }
+        },
+        {
+          "id": "orientation",
+          "kind": "select",
+          "default": "portrait",
+          "visibleIf": null,
+          "label": {
+            "fr": "Orientation",
+            "en": "Orientation"
+          }
+        },
+        {
+          "id": "background",
+          "kind": "toggle",
+          "default": true,
+          "visibleIf": null,
+          "label": {
+            "fr": "Imprimer les arrière-plans",
+            "en": "Print backgrounds"
+          }
+        }
+      ]
+    },
+    {
+      "id": "markdown-to-pdf",
+      "category": "convert",
+      "accept": [
+        "md",
+        "markdown",
+        "txt"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": "chrome",
+      "options": [
+        {
+          "id": "pageSize",
+          "kind": "select",
+          "default": "a4",
+          "visibleIf": null,
+          "label": {
+            "fr": "Format",
+            "en": "Page size"
+          }
+        },
+        {
+          "id": "toc",
+          "kind": "toggle",
+          "default": true,
+          "visibleIf": null,
+          "label": {
+            "fr": "Table des matières",
+            "en": "Table of contents"
+          }
+        }
+      ]
+    },
+    {
+      "id": "image-to-pdf",
+      "category": "convert",
+      "accept": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp",
+        "avif",
+        "gif",
+        "bmp",
+        "tif",
+        "tiff",
+        "ico",
+        "heic",
+        "heif",
+        "svg",
+        "jfif",
+        "pjpeg",
+        "jxl",
+        "ppm",
+        "tga",
+        "eps",
+        "psd"
+      ],
+      "multiple": true,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "pageSize",
+          "kind": "select",
+          "default": "fit",
+          "visibleIf": null,
+          "label": {
+            "fr": "Format des pages",
+            "en": "Page size"
+          }
+        },
+        {
+          "id": "orientation",
+          "kind": "select",
+          "default": "auto",
+          "visibleIf": {
+            "id": "pageSize",
+            "in": [
+              "a4",
+              "letter"
+            ]
+          },
+          "label": {
+            "fr": "Orientation",
+            "en": "Orientation"
+          }
+        },
+        {
+          "id": "fit",
+          "kind": "select",
+          "default": "contain",
+          "visibleIf": {
+            "id": "pageSize",
+            "in": [
+              "a4",
+              "letter"
+            ]
+          },
+          "label": {
+            "fr": "Cadrage",
+            "en": "Fitting"
+          }
+        },
+        {
+          "id": "margin",
+          "kind": "range",
+          "default": 0,
+          "visibleIf": {
+            "id": "pageSize",
+            "in": [
+              "a4",
+              "letter"
+            ]
+          },
+          "label": {
+            "fr": "Marges",
+            "en": "Margins"
+          }
+        },
+        {
+          "id": "separate",
+          "kind": "toggle",
+          "default": false,
+          "visibleIf": null,
+          "label": {
+            "fr": "Un PDF par image",
+            "en": "One PDF per image"
+          }
+        }
+      ]
+    },
+    {
+      "id": "edit-pdf",
+      "category": "edit",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": []
+    },
+    {
+      "id": "sign",
+      "category": "edit",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": []
+    },
+    {
+      "id": "watermark",
+      "category": "edit",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "mode",
+          "kind": "cards",
+          "default": "text",
+          "visibleIf": null,
+          "label": {
+            "fr": "Type de filigrane",
+            "en": "Watermark type"
+          }
+        },
+        {
+          "id": "text",
+          "kind": "text",
+          "default": "CONFIDENTIEL",
+          "visibleIf": {
+            "id": "mode",
+            "in": [
+              "text"
+            ]
+          },
+          "label": {
+            "fr": "Texte du filigrane",
+            "en": "Watermark text"
+          }
+        },
+        {
+          "id": "image",
+          "kind": "file",
+          "default": "",
+          "visibleIf": {
+            "id": "mode",
+            "in": [
+              "image"
+            ]
+          },
+          "label": {
+            "fr": "Image du filigrane",
+            "en": "Watermark image"
+          }
+        },
+        {
+          "id": "opacity",
+          "kind": "range",
+          "default": 25,
+          "visibleIf": null,
+          "label": {
+            "fr": "Opacité",
+            "en": "Opacity"
+          }
+        },
+        {
+          "id": "size",
+          "kind": "number",
+          "default": 48,
+          "visibleIf": null,
+          "label": {
+            "fr": "Taille",
+            "en": "Size"
+          }
+        },
+        {
+          "id": "color",
+          "kind": "color",
+          "default": "#e0342b",
+          "visibleIf": {
+            "id": "mode",
+            "in": [
+              "text"
+            ]
+          },
+          "label": {
+            "fr": "Couleur",
+            "en": "Colour"
+          }
+        },
+        {
+          "id": "rotation",
+          "kind": "range",
+          "default": 45,
+          "visibleIf": null,
+          "label": {
+            "fr": "Rotation",
+            "en": "Rotation"
+          }
+        },
+        {
+          "id": "layout",
+          "kind": "select",
+          "default": "center",
+          "visibleIf": null,
+          "label": {
+            "fr": "Disposition",
+            "en": "Layout"
+          }
+        },
+        {
+          "id": "ranges",
+          "kind": "pages",
+          "default": "",
+          "visibleIf": null,
+          "label": {
+            "fr": "Pages",
+            "en": "Pages"
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-numbers",
+      "category": "edit",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "position",
+          "kind": "select",
+          "default": "bottom-center",
+          "visibleIf": null,
+          "label": {
+            "fr": "Position",
+            "en": "Position"
+          }
+        },
+        {
+          "id": "pattern",
+          "kind": "text",
+          "default": "{%p} / {%n}",
+          "visibleIf": null,
+          "label": {
+            "fr": "Format",
+            "en": "Format"
+          }
+        },
+        {
+          "id": "startAt",
+          "kind": "number",
+          "default": 1,
+          "visibleIf": null,
+          "label": {
+            "fr": "Commencer à",
+            "en": "Start at"
+          }
+        },
+        {
+          "id": "size",
+          "kind": "range",
+          "default": 10,
+          "visibleIf": null,
+          "label": {
+            "fr": "Taille",
+            "en": "Size"
+          }
+        },
+        {
+          "id": "color",
+          "kind": "color",
+          "default": "#333333",
+          "visibleIf": null,
+          "label": {
+            "fr": "Couleur",
+            "en": "Colour"
+          }
+        },
+        {
+          "id": "font",
+          "kind": "select",
+          "default": "helvetica",
+          "visibleIf": null,
+          "label": {
+            "fr": "Police",
+            "en": "Font"
+          }
+        },
+        {
+          "id": "margin",
+          "kind": "select",
+          "default": "24",
+          "visibleIf": null,
+          "label": {
+            "fr": "Distance du bord",
+            "en": "Edge distance"
+          }
+        }
+      ]
+    },
+    {
+      "id": "redact",
+      "category": "edit",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "color",
+          "kind": "select",
+          "default": "#101014",
+          "visibleIf": null,
+          "label": {
+            "fr": "Couleur des zones",
+            "en": "Box colour"
+          }
+        },
+        {
+          "id": "dpi",
+          "kind": "range",
+          "default": 200,
+          "visibleIf": null,
+          "label": {
+            "fr": "Résolution de reconstruction",
+            "en": "Rebuild resolution"
+          }
+        }
+      ]
+    },
+    {
+      "id": "protect",
+      "category": "security",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "userPassword",
+          "kind": "password",
+          "default": "",
+          "visibleIf": null,
+          "label": {
+            "fr": "Mot de passe d'ouverture",
+            "en": "Open password"
+          }
+        },
+        {
+          "id": "ownerPassword",
+          "kind": "password",
+          "default": "",
+          "visibleIf": null,
+          "label": {
+            "fr": "Mot de passe propriétaire",
+            "en": "Owner password"
+          }
+        },
+        {
+          "id": "permissions",
+          "kind": "select",
+          "default": "print",
+          "visibleIf": null,
+          "label": {
+            "fr": "Permissions",
+            "en": "Permissions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unlock",
+      "category": "security",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "password",
+          "kind": "password",
+          "default": "",
+          "visibleIf": null,
+          "label": {
+            "fr": "Mot de passe actuel",
+            "en": "Current password"
+          }
+        }
+      ]
+    },
+    {
+      "id": "image-convert",
+      "category": "image",
+      "accept": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp",
+        "avif",
+        "gif",
+        "bmp",
+        "tif",
+        "tiff",
+        "ico",
+        "heic",
+        "heif",
+        "svg",
+        "jfif",
+        "pjpeg",
+        "jxl",
+        "ppm",
+        "tga",
+        "eps",
+        "psd",
+        "pdf"
+      ],
+      "multiple": true,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "format",
+          "kind": "select",
+          "default": "jpg",
+          "visibleIf": null,
+          "label": {
+            "fr": "Format de sortie",
+            "en": "Output format"
+          }
+        },
+        {
+          "id": "quality",
+          "kind": "range",
+          "default": 90,
+          "visibleIf": {
+            "id": "format",
+            "in": [
+              "jpg",
+              "webp",
+              "avif",
+              "heic",
+              "pdf"
+            ]
+          },
+          "label": {
+            "fr": "Qualité",
+            "en": "Quality"
+          }
+        },
+        {
+          "id": "background",
+          "kind": "color",
+          "default": "#ffffff",
+          "visibleIf": {
+            "id": "format",
+            "in": [
+              "jpg",
+              "bmp",
+              "pdf"
+            ]
+          },
+          "label": {
+            "fr": "Fond (transparence aplatie)",
+            "en": "Background (flattened transparency)"
+          }
+        },
+        {
+          "id": "icoSizes",
+          "kind": "select",
+          "default": "16,32,48,256",
+          "visibleIf": {
+            "id": "format",
+            "in": [
+              "ico"
+            ]
+          },
+          "label": {
+            "fr": "Tailles de l'icône",
+            "en": "Icon sizes"
+          }
+        },
+        {
+          "id": "resize",
+          "kind": "toggle",
+          "default": false,
+          "visibleIf": null,
+          "label": {
+            "fr": "Redimensionner",
+            "en": "Resize"
+          }
+        },
+        {
+          "id": "width",
+          "kind": "number",
+          "default": 1920,
+          "visibleIf": {
+            "id": "resize",
+            "in": [
+              true
+            ]
+          },
+          "label": {
+            "fr": "Largeur max.",
+            "en": "Max width"
+          }
+        },
+        {
+          "id": "stripMetadata",
+          "kind": "toggle",
+          "default": true,
+          "visibleIf": null,
+          "label": {
+            "fr": "Supprimer les métadonnées (EXIF, GPS)",
+            "en": "Strip metadata (EXIF, GPS)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "image-compress",
+      "category": "image",
+      "accept": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp",
+        "avif",
+        "gif",
+        "bmp",
+        "tif",
+        "tiff",
+        "ico",
+        "heic",
+        "heif",
+        "svg",
+        "jfif",
+        "pjpeg",
+        "jxl",
+        "ppm",
+        "tga",
+        "eps",
+        "psd"
+      ],
+      "multiple": true,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "mode",
+          "kind": "cards",
+          "default": "quality",
+          "visibleIf": null,
+          "label": {
+            "fr": "Objectif",
+            "en": "Goal"
+          }
+        },
+        {
+          "id": "quality",
+          "kind": "range",
+          "default": 75,
+          "visibleIf": {
+            "id": "mode",
+            "in": [
+              "quality"
+            ]
+          },
+          "label": {
+            "fr": "Qualité",
+            "en": "Quality"
+          }
+        },
+        {
+          "id": "targetKb",
+          "kind": "number",
+          "default": 200,
+          "visibleIf": {
+            "id": "mode",
+            "in": [
+              "target"
+            ]
+          },
+          "label": {
+            "fr": "Poids cible",
+            "en": "Target size"
+          }
+        },
+        {
+          "id": "maxWidth",
+          "kind": "number",
+          "default": 0,
+          "visibleIf": null,
+          "label": {
+            "fr": "Largeur max.",
+            "en": "Max width"
+          }
+        },
+        {
+          "id": "keepFormat",
+          "kind": "toggle",
+          "default": true,
+          "visibleIf": null,
+          "label": {
+            "fr": "Conserver le format d'origine",
+            "en": "Keep original format"
+          }
+        }
+      ]
+    },
+    {
+      "id": "image-resize",
+      "category": "image",
+      "accept": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp",
+        "avif",
+        "gif",
+        "bmp",
+        "tif",
+        "tiff",
+        "ico",
+        "heic",
+        "heif",
+        "svg",
+        "jfif",
+        "pjpeg",
+        "jxl",
+        "ppm",
+        "tga",
+        "eps",
+        "psd"
+      ],
+      "multiple": true,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "unit",
+          "kind": "select",
+          "default": "pixels",
+          "visibleIf": null,
+          "label": {
+            "fr": "Mode",
+            "en": "Mode"
+          }
+        },
+        {
+          "id": "width",
+          "kind": "number",
+          "default": 1280,
+          "visibleIf": {
+            "id": "unit",
+            "in": [
+              "pixels"
+            ]
+          },
+          "label": {
+            "fr": "Largeur",
+            "en": "Width"
+          }
+        },
+        {
+          "id": "height",
+          "kind": "number",
+          "default": 0,
+          "visibleIf": {
+            "id": "unit",
+            "in": [
+              "pixels"
+            ]
+          },
+          "label": {
+            "fr": "Hauteur (0 = auto)",
+            "en": "Height (0 = auto)"
+          }
+        },
+        {
+          "id": "percent",
+          "kind": "range",
+          "default": 50,
+          "visibleIf": {
+            "id": "unit",
+            "in": [
+              "percent"
+            ]
+          },
+          "label": {
+            "fr": "Échelle",
+            "en": "Scale"
+          }
+        },
+        {
+          "id": "fit",
+          "kind": "select",
+          "default": "inside",
+          "visibleIf": {
+            "id": "unit",
+            "in": [
+              "pixels"
+            ]
+          },
+          "label": {
+            "fr": "Ajustement",
+            "en": "Fit"
+          }
+        },
+        {
+          "id": "background",
+          "kind": "color",
+          "default": "#ffffff",
+          "visibleIf": null,
+          "label": {
+            "fr": "Fond",
+            "en": "Background"
+          }
+        }
+      ]
+    },
+    {
+      "id": "image-crop",
+      "category": "image",
+      "accept": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp",
+        "avif",
+        "gif",
+        "bmp",
+        "tif",
+        "tiff",
+        "ico",
+        "heic",
+        "heif",
+        "svg",
+        "jfif",
+        "pjpeg",
+        "jxl",
+        "ppm",
+        "tga",
+        "eps",
+        "psd"
+      ],
+      "multiple": true,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "ratio",
+          "kind": "select",
+          "default": "1:1",
+          "visibleIf": null,
+          "label": {
+            "fr": "Ratio",
+            "en": "Aspect ratio"
+          }
+        },
+        {
+          "id": "top",
+          "kind": "range",
+          "default": 0,
+          "visibleIf": {
+            "id": "ratio",
+            "in": [
+              "free"
+            ]
+          },
+          "label": {
+            "fr": "Haut",
+            "en": "Top"
+          }
+        },
+        {
+          "id": "bottom",
+          "kind": "range",
+          "default": 0,
+          "visibleIf": {
+            "id": "ratio",
+            "in": [
+              "free"
+            ]
+          },
+          "label": {
+            "fr": "Bas",
+            "en": "Bottom"
+          }
+        },
+        {
+          "id": "left",
+          "kind": "range",
+          "default": 0,
+          "visibleIf": {
+            "id": "ratio",
+            "in": [
+              "free"
+            ]
+          },
+          "label": {
+            "fr": "Gauche",
+            "en": "Left"
+          }
+        },
+        {
+          "id": "right",
+          "kind": "range",
+          "default": 0,
+          "visibleIf": {
+            "id": "ratio",
+            "in": [
+              "free"
+            ]
+          },
+          "label": {
+            "fr": "Droite",
+            "en": "Right"
+          }
+        },
+        {
+          "id": "focus",
+          "kind": "select",
+          "default": "center",
+          "visibleIf": {
+            "id": "ratio",
+            "in": [
+              "1:1",
+              "4:3",
+              "3:2",
+              "16:9",
+              "9:16",
+              "2:3"
+            ]
+          },
+          "label": {
+            "fr": "Point d'intérêt",
+            "en": "Focus area"
+          }
+        }
+      ]
+    },
+    {
+      "id": "image-rotate",
+      "category": "image",
+      "accept": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp",
+        "avif",
+        "gif",
+        "bmp",
+        "tif",
+        "tiff",
+        "ico",
+        "heic",
+        "heif",
+        "svg",
+        "jfif",
+        "pjpeg",
+        "jxl",
+        "ppm",
+        "tga",
+        "eps",
+        "psd"
+      ],
+      "multiple": true,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "angle",
+          "kind": "select",
+          "default": "90",
+          "visibleIf": null,
+          "label": {
+            "fr": "Angle",
+            "en": "Angle"
+          }
+        },
+        {
+          "id": "customAngle",
+          "kind": "number",
+          "default": 15,
+          "visibleIf": {
+            "id": "angle",
+            "in": [
+              "custom"
+            ]
+          },
+          "label": {
+            "fr": "Angle précis",
+            "en": "Exact angle"
+          }
+        },
+        {
+          "id": "flipH",
+          "kind": "toggle",
+          "default": false,
+          "visibleIf": null,
+          "label": {
+            "fr": "Miroir horizontal",
+            "en": "Flip horizontally"
+          }
+        },
+        {
+          "id": "flipV",
+          "kind": "toggle",
+          "default": false,
+          "visibleIf": null,
+          "label": {
+            "fr": "Miroir vertical",
+            "en": "Flip vertically"
+          }
+        }
+      ]
+    },
+    {
+      "id": "image-watermark",
+      "category": "image",
+      "accept": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp",
+        "avif",
+        "gif",
+        "bmp",
+        "tif",
+        "tiff",
+        "ico",
+        "heic",
+        "heif",
+        "svg",
+        "jfif",
+        "pjpeg",
+        "jxl",
+        "ppm",
+        "tga",
+        "eps",
+        "psd"
+      ],
+      "multiple": true,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "mode",
+          "kind": "cards",
+          "default": "text",
+          "visibleIf": null,
+          "label": {
+            "fr": "Type",
+            "en": "Type"
+          }
+        },
+        {
+          "id": "text",
+          "kind": "text",
+          "default": "© Mon nom",
+          "visibleIf": {
+            "id": "mode",
+            "in": [
+              "text"
+            ]
+          },
+          "label": {
+            "fr": "Texte",
+            "en": "Text"
+          }
+        },
+        {
+          "id": "image",
+          "kind": "file",
+          "default": "",
+          "visibleIf": {
+            "id": "mode",
+            "in": [
+              "image"
+            ]
+          },
+          "label": {
+            "fr": "Logo",
+            "en": "Logo"
+          }
+        },
+        {
+          "id": "position",
+          "kind": "select",
+          "default": "bottom-right",
+          "visibleIf": null,
+          "label": {
+            "fr": "Position",
+            "en": "Position"
+          }
+        },
+        {
+          "id": "opacity",
+          "kind": "range",
+          "default": 40,
+          "visibleIf": null,
+          "label": {
+            "fr": "Opacité",
+            "en": "Opacity"
+          }
+        },
+        {
+          "id": "size",
+          "kind": "range",
+          "default": 15,
+          "visibleIf": null,
+          "label": {
+            "fr": "Taille",
+            "en": "Size"
+          }
+        },
+        {
+          "id": "color",
+          "kind": "color",
+          "default": "#ffffff",
+          "visibleIf": {
+            "id": "mode",
+            "in": [
+              "text"
+            ]
+          },
+          "label": {
+            "fr": "Couleur du texte",
+            "en": "Text colour"
+          }
+        }
+      ]
+    },
+    {
+      "id": "favicon",
+      "category": "image",
+      "accept": [
+        "png",
+        "jpg",
+        "jpeg",
+        "webp",
+        "svg",
+        "avif",
+        "tiff",
+        "bmp",
+        "gif",
+        "heic"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "background",
+          "kind": "color",
+          "default": "#ffffff",
+          "visibleIf": null,
+          "label": {
+            "fr": "Fond (si transparence)",
+            "en": "Background (if transparent)"
+          }
+        },
+        {
+          "id": "round",
+          "kind": "toggle",
+          "default": false,
+          "visibleIf": null,
+          "label": {
+            "fr": "Coins arrondis",
+            "en": "Rounded corners"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pdf-to-image",
+      "category": "image",
+      "accept": [
+        "pdf"
+      ],
+      "multiple": false,
+      "minFiles": 1,
+      "maxFiles": null,
+      "requires": null,
+      "options": [
+        {
+          "id": "format",
+          "kind": "select",
+          "default": "jpg",
+          "visibleIf": null,
+          "label": {
+            "fr": "Format",
+            "en": "Format"
+          }
+        },
+        {
+          "id": "dpi",
+          "kind": "range",
+          "default": 150,
+          "visibleIf": null,
+          "label": {
+            "fr": "Résolution",
+            "en": "Resolution"
+          }
+        },
+        {
+          "id": "quality",
+          "kind": "range",
+          "default": 90,
+          "visibleIf": {
+            "id": "format",
+            "in": [
+              "jpg",
+              "webp"
+            ]
+          },
+          "label": {
+            "fr": "Qualité",
+            "en": "Quality"
+          }
+        },
+        {
+          "id": "ranges",
+          "kind": "pages",
+          "default": "",
+          "visibleIf": null,
+          "label": {
+            "fr": "Pages",
+            "en": "Pages"
+          }
+        }
+      ]
+    }
+  ]
+}
