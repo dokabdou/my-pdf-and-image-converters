@@ -92,6 +92,12 @@ def main() -> None:
         check("ico encoding", ico)
         if args.require_chrome:
             assert caps["chrome"]["available"], "chromium absent"
+            assert caps["mutool"]["available"], "mutool absent"
+
+            def mutool_check() -> str:
+                return str(caps["mutool"]["version"] or "ok")
+
+            check("mutool", mutool_check)
 
             def chrome() -> str:
                 target = work / "chrome.pdf"

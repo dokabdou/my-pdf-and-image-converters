@@ -67,6 +67,7 @@ RUN apt-get update \
       poppler-utils \
       imagemagick \
       librsvg2-bin \
+      mupdf-tools \
       antiword \
       unrtf \
       libheif-examples \

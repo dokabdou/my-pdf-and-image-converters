@@ -174,6 +174,7 @@ def detect() -> dict[str, Any]:
     magick = find_magick()
     chrome = next(iter(_chrome_candidates()), None)
     tesseract = find_binary("tesseract", os.environ.get("DOKUMENTS_TESSERACT"))
+    mutool = find_binary("mutool")
 
     _CAPS = {
         "poppler": {
@@ -199,6 +200,12 @@ def detect() -> dict[str, Any]:
             "version": _run_version(tesseract, ["--version"]) if tesseract else None,
             "path": tesseract,
             "hint": "Installez Tesseract OCR : apt install tesseract-ocr tesseract-ocr-fra",
+        },
+        "mutool": {
+            "available": bool(mutool),
+            "version": _run_version(mutool, ["-v"]) if mutool else None,
+            "path": mutool,
+            "hint": "Installez MuPDF (mutool) : apt install mupdf-tools",
         },
         "sharp": {
             "available": True,

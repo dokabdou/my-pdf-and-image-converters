@@ -18,7 +18,7 @@ def main() -> None:
     print(f"Dok-uments {VERSION} - doctor")
     print(f"python      {sys.version.split()[0]}")
     print(f"data dir    {DATA_DIR} ({'writable' if _writable(DATA_DIR) else 'NOT writable'})")
-    for name in ("poppler", "magick", "chrome", "tesseract"):
+    for name in ("poppler", "magick", "chrome", "tesseract", "mutool"):
         item = caps[name]
         status = "ok" if item.get("available") else "missing"
         detail = item.get("version") or item.get("path") or ""

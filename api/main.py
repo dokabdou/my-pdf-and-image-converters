@@ -151,6 +151,7 @@ async def capabilities() -> dict[str, Any]:
         "magick": {"available": caps["magick"]["available"], "version": caps["magick"].get("version"), "hint": caps["magick"].get("hint")},
         "chrome": {"available": caps["chrome"]["available"], "hint": caps["chrome"].get("hint")},
         "tesseract": {"available": caps["tesseract"]["available"], "version": caps["tesseract"].get("version"), "hint": caps["tesseract"].get("hint")},
+        "mutool": {"available": caps["mutool"]["available"], "version": caps["mutool"].get("version"), "hint": caps["mutool"].get("hint")},
         "sharp": {"available": True, "version": caps["sharp"].get("version")},
         "platform": caps["platform"],
         "version": VERSION,

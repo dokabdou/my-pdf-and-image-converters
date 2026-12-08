@@ -27,12 +27,13 @@ until the retention delay expires.
 | ImageMagick 6/7 (`magick`/`convert`) | ICO, BMP, SVG, TIFF, GIF and exotic inputs |
 | Pillow | Resize, compress, crop, AVIF/WEBP/ICO |
 | Chromium (headless) | Word/Excel/PowerPoint/HTML/Markdown → PDF |
+| MuPDF (`mutool`) | PDF compression, duplicate cleanup, image re-encoding |
 | Tesseract + `fra`/`eng` | OCR tool |
 | antiword / unrtf | Legacy `.doc` / `.rtf` text import |
 | Liberation + DejaVu fonts | Document and signature rendering |
 
-The image is roughly **1.44 GB** (Chromium, fonts and Tesseract dominate);
-`docker save` writes a ~370 MB archive. Allow **2 vCPU / 2 GB RAM / 6 GB disk**
+The image is roughly **1.59 GB** (Chromium, fonts and Tesseract dominate);
+`docker save` writes a ~425 MB archive. Allow **2 vCPU / 2 GB RAM / 6 GB disk**
 for the LXC; conversions are CPU-bound and the app runs two jobs at a time by
 default.
 

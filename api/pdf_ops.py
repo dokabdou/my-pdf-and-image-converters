@@ -410,11 +410,100 @@ def _raster_rebuild(pdf_path: str, target: str, work_dir: str, dpi: int, quality
     pdf.save()
 
 
+def _mutool_clean(pdf_path: str, target: str, level: str, quality: int) -> str | None:
+    """Lossless/near-lossless cleanup with MuPDF; keeps text selectable."""
+    from .caps import find_binary
+    from .render import run
+
+    mutool = find_binary("mutool")
+    if not mutool:
+        return None
+    base_args = [mutool, "clean", "-gggg", "-z", "-f", "-i", "-s"]
+    advanced: list[str] = []
+    if level != "light":
+        # Newer MuPDF builds support object streams and font subsetting.
+        advanced += ["-Z", "-S"]
+    if level == "extreme":
+        # Downsample/re-encode only embedded raster images; text stays text.
+        jpeg_quality = max(25, min(85, quality))
+        advanced += [
+            "--color-image-subsample-dpi", "72",
+            "--gray-image-subsample-dpi", "72",
+            "--color-image-recompress-method", f"jpeg:{jpeg_quality}",
+            "--gray-image-recompress-method", f"jpeg:{jpeg_quality}",
+        ]
+    elif level == "recommended":
+        jpeg_quality = max(25, min(95, quality))
+        advanced += [
+            "--color-image-recompress-method", f"jpeg:{jpeg_quality}",
+            "--gray-image-recompress-method", f"jpeg:{jpeg_quality}",
+        ]
+    source = str(Path(pdf_path).resolve())
+    output = str(Path(target).resolve())
+    attempts = []
+    if advanced:
+        attempts.append(base_args + advanced + [source, output])
+    attempts.append(base_args + [source, output])
+    for args in attempts:
+        try:
+            run(args, timeout=600)
+        except Exception:
+            continue
+        if Path(target).exists() and _valid_pdf(target) and Path(target).stat().st_size > 800:
+            return target
+    return None
+
+
+def _recompress_images(source: str, target: str, quality: int, max_px: int, grayscale: bool = False) -> str | None:
+    """Refresh embedded images (keeps text/forms) after the mutool pass."""
+    try:
+        writer = PdfWriter(clone_from=source)
+        for page in writer.pages:
+            try:
+                images = list(page.images)
+            except Exception:
+                continue
+            for item in images:
+                try:
+                    image = item.image
+                    if max(image.size) < 180:
+                        continue  # leave QR codes / tiny logos untouched
+                    if max(image.size) > max_px:
+                        image.thumbnail((max_px, max_px), Image.Resampling.LANCZOS)
+                    if grayscale:
+                        image = image.convert("L")
+                    elif image.mode not in ("RGB", "L"):
+                        background = Image.new("RGB", image.size, (255, 255, 255))
+                        background.paste(
+                            image,
+                            mask=image.getchannel("A") if "A" in image.getbands() else None,
+                        )
+                        image = background
+                    item.replace(image, quality=quality)
+                except Exception:
+                    continue
+        with open(target, "wb") as handle:
+            writer.write(handle)
+        if Path(target).exists() and _valid_pdf(target):
+            return target
+    except Exception:
+        return None
+    return None
+
+
+def _format_bytes(size: int) -> str:
+    if size >= 1024 * 1024:
+        return f"{size / (1024 * 1024):.1f} Mo"
+    if size >= 1024:
+        return f"{round(size / 1024)} Ko"
+    return f"{size} o"
+
+
 def compress(ctx: ToolContext) -> ToolResult:
     record = ctx.files[0]
     ensure_unlocked(record.path, record.name)
     level = str(ctx.options.get("level") or "recommended")
-    presets = {"extreme": (96, 45), "recommended": (144, 68), "light": (200, 82)}
+    presets = {"extreme": (96, 35), "recommended": (144, 55), "light": (200, 82)}
     dpi, default_quality = presets.get(level, presets["recommended"])
     quality_option = str(ctx.options.get("quality") or "auto")
     quality = default_quality if quality_option == "auto" else int(float(quality_option))
@@ -422,7 +511,9 @@ def compress(ctx: ToolContext) -> ToolResult:
     before = Path(record.path).stat().st_size
     base = base_name(record.name)
     candidates: list[tuple[int, str, str]] = []
+    grayscale_candidates: list[tuple[int, str, str]] = []
 
+    # 1. Pure structural rewrite (works without any external compressor).
     structure_target = output_path(ctx.work_dir, f"{base}-structure.pdf")
     try:
         reader = _open(record.path)
@@ -430,34 +521,57 @@ def compress(ctx: ToolContext) -> ToolResult:
         writer.append(reader)
         _strip_metadata(writer)
         _save(writer, structure_target)
-        candidates.append((Path(structure_target).stat().st_size, structure_target, "structure"))
+        if not grayscale:
+            candidates.append((Path(structure_target).stat().st_size, structure_target, "structure"))
     except Exception:
         pass
 
-    if level != "light" or quality_option != "auto":
+    # 2. MuPDF cleanup: preserves selectable text and form fields, unlike raster.
+    mutool_target = output_path(ctx.work_dir, f"{base}-mutool.pdf")
+    mutool_result = _mutool_clean(record.path, mutool_target, level, quality)
+    if mutool_result:
+        if not grayscale:
+            candidates.append((Path(mutool_result).stat().st_size, mutool_result, "mutool"))
+        if level in {"recommended", "extreme"} or grayscale or quality_option != "auto":
+            image_target = output_path(ctx.work_dir, f"{base}-images.pdf")
+            max_px = 1200 if level == "light" else (900 if level == "recommended" else 400)
+            image_result = _recompress_images(
+                mutool_result, image_target, quality, max_px, grayscale=grayscale
+            )
+            if image_result:
+                bucket = grayscale_candidates if grayscale else candidates
+                bucket.append((Path(image_result).stat().st_size, image_result, "images"))
+
+    # 3. Raster fallback only for extreme / grayscale, or when mutool is absent.
+    should_raster = level == "extreme" or grayscale or not mutool_result
+    if should_raster:
         raster_target = output_path(ctx.work_dir, f"{base}-raster.pdf")
         try:
             _raster_rebuild(record.path, raster_target, ctx.work_dir, dpi, quality, grayscale)
-            candidates.append((Path(raster_target).stat().st_size, raster_target, "raster"))
+            bucket = grayscale_candidates if grayscale else candidates
+            bucket.append((Path(raster_target).stat().st_size, raster_target, "raster"))
         except Exception:
             pass
+
+    if grayscale:
+        candidates = grayscale_candidates
     if not candidates:
         raise unprocessable("Ce PDF n'a pas pu être compressé.", "compress_failed")
+
     candidates.sort(key=lambda item: item[0])
-    size, source, _ = candidates[0]
+    size, source, _engine = candidates[0]
+    target = output_path(ctx.work_dir, f"{base}-compresse.pdf")
     if size >= before:
-        target = output_path(ctx.work_dir, f"{base}-compresse.pdf")
         shutil.copyfile(record.path, target)
         return ToolResult(
             [ToolOutput(target, Path(target).name)],
-            summary=f"Le fichier ne peut pas être réduit davantage ({before} o).",
+            summary=f"Déjà optimisé — {_format_bytes(before)} (aucun gain sans perte).",
         )
-    target = output_path(ctx.work_dir, f"{base}-compresse.pdf")
     shutil.copyfile(source, target)
     saved = round((1 - size / before) * 100)
     return ToolResult(
         [ToolOutput(target, Path(target).name)],
-        summary=f"{before} → {size} o (−{saved} %)",
+        summary=f"{_format_bytes(before)} → {_format_bytes(size)} (−{saved} %)",
     )
 
 

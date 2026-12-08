@@ -614,8 +614,8 @@ export const TOOLS: ToolDef[] = [
       en: "Shrink your PDFs while keeping them readable.",
     },
     description: {
-      fr: "Choisissez un niveau de compression. Les pages sont rééchantillonnées et réencodées pour un gain maximal.",
-      en: "Pick a compression level. Pages are resampled and re-encoded for maximum savings.",
+      fr: "Choisissez un niveau de compression : nettoyage structurel, compression des flux et réencodage des images intégrées, sans rasteriser le texte.",
+      en: "Pick a compression level: structural cleanup, stream compression and embedded-image re-encoding, without rasterising text.",
     },
     accept: ["pdf"],
     acceptLabel: pdfAcceptLabel,

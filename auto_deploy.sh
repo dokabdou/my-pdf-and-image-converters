@@ -216,7 +216,7 @@ else
   esac
 
   CAPS=$(curl -fsS "http://127.0.0.1:${TEST_PORT}/api/capabilities")
-  for ENGINE in poppler magick chrome sharp tesseract; do
+  for ENGINE in poppler magick chrome sharp tesseract mutool; do
     case "$CAPS" in
       *"\"$ENGINE\":{\"available\":true"*) echo "    $ENGINE available" ;;
       *) echo "    FAILURE: $ENGINE is not available in the image" >&2; echo "    $CAPS" >&2; exit 1 ;;

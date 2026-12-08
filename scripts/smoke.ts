@@ -203,8 +203,15 @@ async function main(): Promise<void> {
 
   await test("compress", async () => {
     const original = (await fsp.stat(path.join(FIXTURES, "sample-image.pdf"))).size;
-    const { job, buffer } = await runTool("compress", [imagePdf.id], { level: "recommended" });
-    return `${original} → ${buffer.length} o · ${job.summary}`;
+    const results: string[] = [];
+    for (const level of ["light", "recommended", "extreme"]) {
+      const { job, buffer } = await runTool("compress", [imagePdf.id], { level });
+      if (buffer.length >= original) {
+        throw new Error(`${level}: ${original} → ${buffer.length} o (no reduction)`);
+      }
+      results.push(`${level} ${buffer.length} o · ${job.summary}`);
+    }
+    return results.join(" | ");
   });
 
   await test("repair", async () => {

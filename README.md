@@ -8,7 +8,7 @@ Dok-uments is a local-first, iLovePDF-style web app for working with PDFs and im
 
 - **40 tools** across organize, optimize, convert, edit, security and image categories — in French and English.
 - **Python backend**: FastAPI routes, a thread-pool job queue, and native libraries for the heavy work (`pypdf`, `pdfplumber`, `reportlab`, Pillow, `python-docx`, `openpyxl`, `python-pptx`, `mammoth`, `markdown-it-py`).
-- **Real PDF engines**: Poppler for rendering and text extraction, `pypdf` for structural edits and AES encryption, Chromium for HTML/Office printing.
+- **Real PDF engines**: Poppler for rendering and text extraction, `pypdf` for structural edits and AES encryption, MuPDF (`mutool`) for compression, Chromium for HTML/Office printing.
 - **Real image engine**: Pillow for speed, ImageMagick for ICO/HEIC/BMP/SVG/GIF and other exotic formats.
 - **Batch friendly**: multi-file uploads, drag-and-drop reordering, ZIP outputs, automatic cleanup.
 - **Local by default**: files land in a temporary folder and are deleted after a few hours; nothing is uploaded to a third-party service.
@@ -23,6 +23,7 @@ Dok-uments is a local-first, iLovePDF-style web app for working with PDFs and im
 | Poppler | PDF rendering, previews, PDF→text/HTML | `winget install oschwartz10612.Poppler` (macOS: `brew install poppler`, Debian: `apt install poppler-utils`) |
 | ImageMagick | ICO, HEIC, BMP, SVG, animated GIF | `winget install ImageMagick.ImageMagick` (macOS: `brew install imagemagick`) |
 | Chromium/Edge/Chrome | Office → PDF, HTML → PDF, Markdown → PDF | Usually already installed on Windows/macOS |
+| MuPDF (`mutool`) | Strong PDF compression | `apt install mupdf-tools` (included in the Docker image) |
 | Tesseract (optional) | OCR | `winget install UB-Mannheim.TesseractOCR` |
 | Pillow | Image conversion (installed by pip) | `pip install -r requirements.txt` |
 
@@ -52,7 +53,7 @@ npm start           # Python serves API + built UI on http://127.0.0.1:8787
 
 ### Docker
 
-The image runs **Python 3.12** with Poppler, ImageMagick, Chromium, Tesseract and the React build. Node is only used in the builder stage. The runtime is a non-root user with a read-only root filesystem and exposes `GET /healthz` for the healthcheck.
+The image runs **Python 3.12** with Poppler, ImageMagick, MuPDF, Chromium, Tesseract and the React build. Node is only used in the builder stage. The runtime is a non-root user with a read-only root filesystem and exposes `GET /healthz` for the healthcheck.
 
 ```bash
 docker compose up --build        # http://localhost:4200
@@ -172,7 +173,7 @@ It also refreshes the screenshots in `docs/`.
 ## Limitations (by design, for now)
 
 - **PDF→Word/Excel/Markdown/HTML are reconstructions**, not pixel-perfect conversions: text is regrouped into paragraphs and tables using geometry heuristics. Fonts fall back to Calibri in DOCX.
-- **Compression** uses a light structural rewrite for "light" and page re-sampling for the stronger levels; pages that are already optimised may not shrink much.
+- **Compression** uses MuPDF (`mutool clean`) for structural cleanup, duplicate-object removal, stream compression and embedded-image re-encoding; text stays selectable. The extreme level downsamples images. Pages that are already optimised may still show little gain.
 - **Protect/Unlock** use `pypdf` AES-256/RC4 support; exotic DRM is out of scope.
 - **Signature** produces a visual stamp, not a cryptographic certificate.
 - **OCR** needs Tesseract; the tool is disabled otherwise.
